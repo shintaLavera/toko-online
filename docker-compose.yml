@@ -1,0 +1,42 @@
+
+services:
+  db-shard1:
+    image: postgres:16
+    container_name: db-shard1
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: toko_shard1
+    ports:
+      - "5433:5432"
+    volumes:
+      - shard1_data:/var/lib/postgresql/data
+
+  db-shard2:
+    image: postgres:16
+    container_name: db-shard2
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: toko_shard2
+    ports:
+      - "5434:5432"
+    volumes:
+      - shard2_data:/var/lib/postgresql/data
+
+  db-shard3:
+    image: postgres:16
+    container_name: db-shard3
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: toko_shard3
+    ports:
+      - "5435:5432"
+    volumes:
+      - shard3_data:/var/lib/postgresql/data
+
+volumes:
+  shard1_data:
+  shard2_data:
+  shard3_data:

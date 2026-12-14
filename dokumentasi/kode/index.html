@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Vera | Toko Online</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    color: #252d3a;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 225px;
+    background: #202c40;
+    color: #fff;
+    padding: 28px 17px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 38px 10px;
+}
+
+.logo span {
+    color: #83b5f5;
+}
+
+.menu {
+    display: grid;
+    gap: 7px;
+}
+
+.menu button {
+    background: transparent;
+    border: 0;
+    color: #c4ccd8;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #344760;
+    color: #fff;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    padding: 30px 34px;
+    min-width: 0;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.top h1 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.status {
+    background: #e8f5ed;
+    color: #27834d;
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.welcome p {
+    color: #7c8797;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* STATISTIC CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #e9edf2;
+    border-radius: 8px;
+}
+
+.card small {
+    color: #7c8797;
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 24px;
+    margin-top: 13px;
+    font-weight: 600;
+}
+
+.card .symbol {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* CONTENT PANEL */
+.panel {
+    background: #fff;
+    border: 1px solid #e9edf2;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.panel h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* TABLE */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf0f3;
+    font-size: 13px;
+}
+
+th {
+    color: #737f90;
+    background: #f8f9fb;
+    font-weight: 600;
+}
+
+td {
+    color: #3c4655;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* BUTTONS */
+button.action {
+    border: 0;
+    background: #3978c9;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button.action:hover {
+    background: #2e65aa;
+}
+
+/* FORM */
+input {
+    padding: 11px 12px;
+    border: 1px solid #dce2e9;
+    border-radius: 5px;
+    width: 100%;
+    margin: 7px 0 15px;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3978c9;
+}
+
+label {
+    font-size: 13px;
+    color: #596678;
+    font-weight: 500;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.tag {
+    background: #e8f5ed;
+    color: #27834d;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.muted {
+    color: #8590a0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: #8994a5;
+}
+
+@media(max-width: 950px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 17px;
+    }
+
+    .logo {
+        margin: 0 0 15px 5px;
+    }
+
+    .menu {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .menu button {
+        white-space: nowrap;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .top h1 {
+        font-size: 19px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">SHOP <span>VERA.</span></div>
+
+    <div class="menu">
+        <button class="active" data-page="dashboard">▦ Dashboard</button>
+        <button data-page="products">▣ Produk</button>
+        <button data-page="customers">♙ Pelanggan</button>
+        <button data-page="sales">▤ Laporan Penjualan</button>
+        <button data-page="checkout">🛒 Checkout</button>
+    </div>
+</aside>
+
+<main class="main">
+
+<div class="top">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="status" id="connection">● Menghubungkan...</div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="section active" id="dashboard">
+
+    <div class="welcome">
+        <h2>Selamat Datang di Shop Vera</h2>
+        <p>Kelola produk, pelanggan, dan transaksi toko dalam satu sistem.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="symbol">▣</div>
+            <small>Total Produk</small>
+            <h2 id="totalProducts">-</h2>
+        </div>
+
+        <div class="card">
+            <div class="symbol">♙</div>
+            <small>Total Pelanggan</small>
+            <h2 id="totalCustomers">-</h2>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🛍</div>
+            <small>Total Pesanan</small>
+            <h2 id="totalOrders">-</h2>
+        </div>
+
+        <div class="card">
+            <div class="symbol">Rp</div>
+            <small>Total Pendapatan</small>
+            <h2 id="revenue">-</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Status Database Terdistribusi</h3>
+            <button class="action" onclick="loadAll()">Refresh</button>
+        </div>
+        <div id="shards" class="muted">Memeriksa koneksi database...</div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Produk Terbaru</h3>
+        </div>
+        <div id="recentProducts" class="muted">Memuat produk...</div>
+    </div>
+
+</section>
+
+<!-- PRODUK -->
+<section class="section" id="products">
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Daftar Produk</h3>
+            <button class="action" onclick="loadProducts()">Refresh</button>
+        </div>
+
+        <input id="searchProduct"
+               placeholder="Cari nama produk..."
+               oninput="filterProducts()">
+
+        <div id="productTable"></div>
+    </div>
+</section>
+
+<!-- PELANGGAN -->
+<section class="section" id="customers">
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Data Pelanggan</h3>
+            <button class="action" onclick="loadCustomers()">Refresh</button>
+        </div>
+
+        <p class="muted" style="margin-bottom:15px">
+            Data pelanggan ditampilkan dari seluruh shard menggunakan metode scatter-gather.
+        </p>
+
+        <div id="customerTable"></div>
+    </div>
+</section>
+
+<!-- PENJUALAN -->
+<section class="section" id="sales">
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Laporan Penjualan</h3>
+            <button class="action" onclick="loadSales()">Refresh</button>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <small>Total Pesanan</small>
+                <h2 id="salesOrders">0</h2>
+            </div>
+
+            <div class="card">
+                <small>Total Pendapatan</small>
+                <h2 id="salesRevenue">Rp 0</h2>
+            </div>
+
+            <div class="card">
+                <small>Rata-rata Pesanan</small>
+                <h2 id="averageOrder">Rp 0</h2>
+            </div>
+        </div>
+
+        <h3 style="margin:20px 0">Produk Terlaris</h3>
+        <div id="topProducts"></div>
+    </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="section" id="checkout">
+    <div class="panel" style="max-width:600px">
+        <h3 style="margin-bottom:20px">Buat Pesanan Baru</h3>
+
+        <p class="muted" style="margin-bottom:20px">
+            Transaksi akan menggunakan mekanisme Two-Phase Commit
+            apabila melibatkan shard yang berbeda.
+        </p>
+
+        <form id="checkoutForm">
+            <label>ID Pelanggan</label>
+            <input id="customerId" type="number"
+                   min="1" required placeholder="Contoh: 1">
+
+            <label>ID Produk</label>
+            <input id="productId" type="number"
+                   min="1" required placeholder="Contoh: 1">
+
+            <label>Jumlah Produk</label>
+            <input id="qty" type="number"
+                   min="1" max="1000" required value="1">
+
+            <button class="action" type="submit">
+                Proses Checkout
+            </button>
+        </form>
+
+        <div id="checkoutResult" style="margin-top:20px"></div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+let products = [];
+
+const rupiah = n => new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0
+}).format(Number(n) || 0);
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            'Content-Type': 'application/json',
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Terjadi kesalahan');
+    }
+
+    return data;
+}
+
+function table(headers, rows) {
+    return '<div class="table-wrap"><table><thead><tr>' +
+        headers.map(x => '<th>' + x + '</th>').join('') +
+        '</tr></thead><tbody>' +
+        (rows.length
+            ? rows.join('')
+            : '<tr><td colspan="' + headers.length +
+              '" class="empty">Belum ada data</td></tr>') +
+        '</tbody></table></div>';
+}
+
+/* NAVIGASI */
+document.querySelectorAll('.menu button').forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll('.menu button')
+            .forEach(b => b.classList.remove('active'));
+
+        document.querySelectorAll('.section')
+            .forEach(s => s.classList.remove('active'));
+
+        btn.classList.add('active');
+
+        document.getElementById(btn.dataset.page)
+            .classList.add('active');
+
+        document.getElementById('pageTitle').textContent =
+            btn.textContent.trim();
+    };
+});
+
+/* PRODUK */
+async function loadProducts() {
+    try {
+        products = await api('/products');
+
+        const details = await Promise.all(products.map(async p => {
+            try {
+                return await api('/products/' + p.id);
+            } catch (e) {
+                return { ...p, stock: null };
+            }
+        }));
+
+        products = details;
+
+        document.getElementById('totalProducts').textContent =
+            products.length;
+
+        document.getElementById('productTable').innerHTML = table(
+            ['ID', 'Nama Produk', 'Kategori', 'Harga', 'Stok', 'Status'],
+            products.map(p =>
+                `<tr>
+                    <td>${p.id}</td>
+                    <td><b>${p.name}</b></td>
+                    <td>${p.category || '-'}</td>
+                    <td>${rupiah(p.price)}</td>
+                    <td>${p.stock ?? 'Tidak tersedia'}</td>
+                    <td><span class="tag">Tersedia</span></td>
+                </tr>`
+            )
+        );
+
+        document.getElementById('recentProducts').innerHTML = table(
+            ['Nama Produk', 'Kategori', 'Harga'],
+            products.slice(0, 5).map(p =>
+                `<tr>
+                    <td>${p.name}</td>
+                    <td>${p.category || '-'}</td>
+                    <td>${rupiah(p.price)}</td>
+                </tr>`
+            )
+        );
+
+        filterProducts();
+
+    } catch (e) {
+        document.getElementById('productTable').textContent = e.message;
+    }
+}
+
+function filterProducts() {
+    const q = document.getElementById('searchProduct')
+        .value.toLowerCase();
+
+    const filtered = products.filter(p =>
+        String(p.name).toLowerCase().includes(q)
+    );
+
+    document.getElementById('productTable').innerHTML = table(
+        ['ID', 'Nama Produk', 'Kategori', 'Harga', 'Stok'],
+        filtered.map(p =>
+            `<tr>
+                <td>${p.id}</td>
+                <td>${p.name}</td>
+                <td>${p.category || '-'}</td>
+                <td>${rupiah(p.price)}</td>
+                <td>${p.stock ?? 'Tidak tersedia'}</td>
+            </tr>`
+        )
+    );
+}
+
+/* PELANGGAN */
+async function loadCustomers() {
+    try {
+        const result = await api('/customers?partial=true&limit=100');
+
+        document.getElementById('totalCustomers').textContent =
+            result.data.length;
+
+        document.getElementById('customerTable').innerHTML = table(
+            ['ID', 'Nama', 'Kota'],
+            result.data.map(c =>
+                `<tr>
+                    <td>${c.id}</td>
+                    <td>${c.name}</td>
+                    <td>${c.city || '-'}</td>
+                </tr>`
+            )
+        );
+
+        if (result.missing_shards?.length) {
+            document.getElementById('customerTable').innerHTML +=
+                '<p class="muted">Shard tidak tersedia: ' +
+                result.missing_shards.join(', ') + '</p>';
+        }
+
+    } catch (e) {
+        document.getElementById('customerTable').textContent = e.message;
+    }
+}
+
+/* LAPORAN PENJUALAN */
+async function loadSales() {
+    try {
+        const r = await api('/reports/sales?partial=true');
+
+        document.getElementById('totalOrders').textContent =
+            r.total_orders;
+
+        document.getElementById('revenue').textContent =
+            rupiah(r.total_revenue);
+
+        document.getElementById('salesOrders').textContent =
+            r.total_orders;
+
+        document.getElementById('salesRevenue').textContent =
+            rupiah(r.total_revenue);
+
+        document.getElementById('averageOrder').textContent =
+            rupiah(r.average_order);
+
+        document.getElementById('topProducts').innerHTML = table(
+            ['ID Produk', 'Jumlah Terjual', 'Pendapatan'],
+            r.top_products.map(p =>
+                `<tr>
+                    <td>${p.product_id}</td>
+                    <td>${p.qty}</td>
+                    <td>${rupiah(p.revenue)}</td>
+                </tr>`
+            )
+        );
+
+    } catch (e) {
+        document.getElementById('topProducts').textContent = e.message;
+    }
+}
+
+/* STATUS DATABASE */
+async function loadHealth() {
+    try {
+        const r = await api('/health');
+
+        const alive = Object.values(r.shards)
+            .filter(x => x === 'up').length;
+
+        document.getElementById('connection').textContent =
+            '● ' + alive + '/' + r.shard_count + ' Database Aktif';
+
+        document.getElementById('shards').innerHTML =
+            Object.entries(r.shards).map(([name, status]) =>
+                `<p style="padding:12px 0;border-bottom:1px solid #eee">
+                    ${name} :
+                    <span class="tag" style="${
+                        status === 'down'
+                        ? 'background:#ffe5e5;color:#c33'
+                        : ''
+                    }">${status.toUpperCase()}</span>
+                </p>`
+            ).join('');
+
+    } catch (e) {
+        document.getElementById('connection').textContent =
+            '● Koneksi Bermasalah';
+
+        document.getElementById('shards').textContent = e.message;
+    }
+}
+
+/* REFRESH DASHBOARD */
+async function loadAll() {
+    await Promise.all([
+        loadHealth(),
+        loadProducts(),
+        loadCustomers(),
+        loadSales()
+    ]);
+}
+
+/* CHECKOUT */
+document.getElementById('checkoutForm').onsubmit = async e => {
+    e.preventDefault();
+
+    const result = document.getElementById('checkoutResult');
+
+    result.textContent = 'Memproses transaksi...';
+
+    try {
+        const r = await api('/checkout', {
+            method: 'POST',
+            body: JSON.stringify({
+                customer_id: Number(
+                    document.getElementById('customerId').value
+                ),
+                product_id: Number(
+                    document.getElementById('productId').value
+                ),
+                qty: Number(
+                    document.getElementById('qty').value
+                )
+            })
+        });
+
+        result.innerHTML = `
+            <p class="tag">Transaksi berhasil diproses</p>
+            <p style="margin-top:12px">Order ID: ${r.order_id}</p>
+            <p>Total: ${rupiah(r.total)}</p>
+            <p>Shard pelanggan: ${r.customer_shard}</p>
+            <p>Shard stok: ${r.stock_shard}</p>
+            <p>Status transaksi: ${
+                r.transaction.pending?.length
+                ? 'Menunggu pemulihan'
+                : 'Selesai'
+            }</p>
+        `;
+
+        loadAll();
+
+    } catch (err) {
+        result.innerHTML =
+            '<p style="color:#dc3545">Gagal: ' +
+            err.message + '</p>';
+    }
+};
+
+/* LOAD AWAL */
+loadAll();
+</script>
+
+</body>
+</html>
